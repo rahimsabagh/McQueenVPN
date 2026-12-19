@@ -14,7 +14,7 @@
       "id": "ir-masque",
       "country": ".Auto select",
       "country_code": "IR",
-      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&fingerprint=firefox#IR2",
+      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&sni=www.chess.com&fingerprint=firefox#IR2",
       "enabled": true
     },
     {
@@ -35,7 +35,7 @@
       "id": "auto-masque",
       "country": ".Auto select",
       "country_code": "UN",
-      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&fingerprint=firefox&psiphon=chain&psiphon_mode=auto#UN2",
+      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&sni=www.chess.com&fingerprint=firefox&psiphon=chain&psiphon_mode=auto#UN2",
       "enabled": true
     },
     {
@@ -56,7 +56,7 @@
       "id": "at-masque",
       "country": "Austria",
       "country_code": "AT",
-      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=AT#AT2",
+      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&sni=www.chess.com&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=AT#AT2",
       "enabled": true
     },
     {
@@ -77,7 +77,7 @@
       "id": "au-masque",
       "country": "Australia",
       "country_code": "AU",
-      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=AU#AU2",
+      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&sni=www.chess.com&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=AU#AU2",
       "enabled": true
     },
     {
@@ -98,7 +98,7 @@
       "id": "be-masque",
       "country": "Belgium",
       "country_code": "BE",
-      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=BE#BE2",
+      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&sni=www.chess.com&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=BE#BE2",
       "enabled": true
     },
     {
@@ -119,7 +119,7 @@
       "id": "br-masque",
       "country": "Brazil",
       "country_code": "BR",
-      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=BR#BR2",
+      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&sni=www.chess.com&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=BR#BR2",
       "enabled": true
     },
     {
@@ -140,7 +140,7 @@
       "id": "ca-masque",
       "country": "Canada",
       "country_code": "CA",
-      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=CA#CA2",
+      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&sni=www.chess.com&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=CA#CA2",
       "enabled": true
     },
     {
@@ -161,7 +161,7 @@
       "id": "ch-masque",
       "country": "Switzerland",
       "country_code": "CH",
-      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=CH#CH2",
+      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&sni=www.chess.com&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=CH#CH2",
       "enabled": true
     },
     {
@@ -182,7 +182,7 @@
       "id": "cz-masque",
       "country": "Czechia",
       "country_code": "CZ",
-      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=CZ#CZ2",
+      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&sni=www.chess.com&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=CZ#CZ2",
       "enabled": true
     },
     {
@@ -203,7 +203,7 @@
       "id": "de-masque",
       "country": "Germany",
       "country_code": "DE",
-      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=DE#DE2",
+      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&sni=www.chess.com&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=DE#DE2",
       "enabled": true
     },
     {
@@ -224,7 +224,7 @@
       "id": "dk-masque",
       "country": "Denmark",
       "country_code": "DK",
-      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=DK#DK2",
+      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&sni=www.chess.com&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=DK#DK2",
       "enabled": true
     },
     {
@@ -245,7 +245,7 @@
       "id": "es-masque",
       "country": "Spain",
       "country_code": "ES",
-      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=ES#ES2",
+      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&sni=www.chess.com&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=ES#ES2",
       "enabled": true
     },
     {
@@ -266,7 +266,7 @@
       "id": "fi-masque",
       "country": "Finland",
       "country_code": "FI",
-      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=FI#FI2",
+      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&sni=www.chess.com&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=FI#FI2",
       "enabled": true
     },
     {
@@ -287,7 +287,7 @@
       "id": "gb-masque",
       "country": "United Kingdom",
       "country_code": "GB",
-      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=GB#GB2",
+      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&sni=www.chess.com&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=GB#GB2",
       "enabled": true
     },
     {
@@ -308,7 +308,7 @@
       "id": "id-masque",
       "country": "Indonesia",
       "country_code": "ID",
-      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=ID#ID2",
+      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&sni=www.chess.com&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=ID#ID2",
       "enabled": true
     },
     {
@@ -329,7 +329,7 @@
       "id": "ie-masque",
       "country": "Ireland",
       "country_code": "IE",
-      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=IE#IE2",
+      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&sni=www.chess.com&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=IE#IE2",
       "enabled": true
     },
     {
@@ -350,7 +350,7 @@
       "id": "in-masque",
       "country": "India",
       "country_code": "IN",
-      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=IN#IN2",
+      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&sni=www.chess.com&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=IN#IN2",
       "enabled": true
     },
     {
@@ -371,7 +371,7 @@
       "id": "it-masque",
       "country": "Italy",
       "country_code": "IT",
-      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=IT#IT2",
+      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&sni=www.chess.com&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=IT#IT2",
       "enabled": true
     },
     {
@@ -392,7 +392,7 @@
       "id": "jp-masque",
       "country": "Japan",
       "country_code": "JP",
-      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=JP#JP2",
+      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&sni=www.chess.com&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=JP#JP2",
       "enabled": true
     },
     {
@@ -413,7 +413,7 @@
       "id": "kr-masque",
       "country": "South Korea",
       "country_code": "KR",
-      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=KR#KR2",
+      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&sni=www.chess.com&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=KR#KR2",
       "enabled": true
     },
     {
@@ -434,7 +434,7 @@
       "id": "lt-masque",
       "country": "Lithuania",
       "country_code": "LT",
-      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=LT#LT2",
+      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&sni=www.chess.com&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=LT#LT2",
       "enabled": true
     },
     {
@@ -455,7 +455,7 @@
       "id": "nl-masque",
       "country": "Netherlands",
       "country_code": "NL",
-      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=NL#NL2",
+      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&sni=www.chess.com&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=NL#NL2",
       "enabled": true
     },
     {
@@ -476,7 +476,7 @@
       "id": "no-masque",
       "country": "Norway",
       "country_code": "NO",
-      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=NO#NO2",
+      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&sni=www.chess.com&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=NO#NO2",
       "enabled": true
     },
     {
@@ -497,7 +497,7 @@
       "id": "pl-masque",
       "country": "Poland",
       "country_code": "PL",
-      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=PL#PL2",
+      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&sni=www.chess.com&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=PL#PL2",
       "enabled": true
     },
     {
@@ -518,7 +518,7 @@
       "id": "ro-masque",
       "country": "Romania",
       "country_code": "RO",
-      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=RO#RO2",
+      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&sni=www.chess.com&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=RO#RO2",
       "enabled": true
     },
     {
@@ -539,7 +539,7 @@
       "id": "rs-masque",
       "country": "Serbia",
       "country_code": "RS",
-      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=RS#RS2",
+      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&sni=www.chess.com&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=RS#RS2",
       "enabled": true
     },
     {
@@ -560,7 +560,7 @@
       "id": "se-masque",
       "country": "Sweden",
       "country_code": "SE",
-      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=SE#SE2",
+      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&sni=www.chess.com&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=SE#SE2",
       "enabled": true
     },
     {
@@ -581,7 +581,7 @@
       "id": "sg-masque",
       "country": "Singapore",
       "country_code": "SG",
-      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=SG#SG2",
+      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&sni=www.chess.com&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=SG#SG2",
       "enabled": true
     },
     {
@@ -602,7 +602,7 @@
       "id": "us-masque",
       "country": "United States",
       "country_code": "US",
-      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=US#US2",
+      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&sni=www.chess.com&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=US#US2",
       "enabled": true
     },
     {
