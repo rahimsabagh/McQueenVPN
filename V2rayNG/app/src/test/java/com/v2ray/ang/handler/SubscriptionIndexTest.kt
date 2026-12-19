@@ -1,13 +1,16 @@
 package com.v2ray.ang.handler
 
+import android.text.TextUtils
 import android.util.Log
 import com.tencent.mmkv.MMKV
+import com.v2ray.ang.AppConfig.DEFAULT_SUBSCRIPTION_ID
 import com.v2ray.ang.dto.entities.ProfileItem
 import com.v2ray.ang.dto.entities.ServerAffiliationInfo
 import com.v2ray.ang.dto.entities.SubscriptionItem
 import com.v2ray.ang.dto.entities.SubscriptionUsageInfo
 import com.v2ray.ang.enums.EConfigType
 import com.v2ray.ang.util.JsonUtil
+import com.v2ray.ang.util.LogUtil
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
@@ -734,17 +737,74 @@ class SubscriptionIndexTest {
         tested("p1", 100)
         doReturn(false).whenever(affiliations).encode(any<String>(), any<String>())
 
-        mockStatic(Log::class.java).use { log ->
-            MmkvManager.encodeServerTestDelayMillis("p2", 120)
-            MmkvManager.clearAllTestDelayResults(listOf("p1"))
+        // LogUtil keeps one log level for the whole test JVM, and CoreOutboundBuilderXdriveTest turns logging off in it
+        // for the classes after; this test reads the level of the settings again, the default here, and puts the level
+        // it found back after.
+        val logLevel = LogUtil::class.java.getDeclaredField("cachedMinPriority").apply { isAccessible = true }
+        val levelBefore = logLevel.getInt(null)
+        LogUtil.refreshLogLevel()
+        try {
+            mockStatic(Log::class.java).use { log ->
+                MmkvManager.encodeServerTestDelayMillis("p2", 120)
+                MmkvManager.clearAllTestDelayResults(listOf("p1"))
 
-            log.verify { Log.println(eq(Log.ERROR), any(), ArgumentMatchers.contains("refused the test result of profile p2")) }
-            log.verify { Log.println(eq(Log.ERROR), any(), ArgumentMatchers.contains("refused the cleared test result of profile p1")) }
+                log.verify { Log.println(eq(Log.ERROR), any(), ArgumentMatchers.contains("refused the test result of profile p2")) }
+                log.verify { Log.println(eq(Log.ERROR), any(), ArgumentMatchers.contains("refused the cleared test result of profile p1")) }
+            }
+        } finally {
+            logLevel.setInt(null, levelBefore)
         }
         assertEquals(100L, JsonUtil.fromJson(affiliationValues.getValue("p1"), ServerAffiliationInfo::class.java)?.testDelayMillis)
     }
 
+    /** Imports [LINK] as [subscriptionId]'s, its profiles to replace those listed, the payloads it stores kept in [profileValues]. */
+    private fun importReplacing(subscriptionId: String): Pair<Int, Int> {
+        whenever(profiles.encode(any<String>(), any<String>())).thenAnswer {
+            profileValues[it.getArgument(0)] = it.getArgument(1)
+            true
+        }
+        return mockStatic(Log::class.java).use {
+            mockStatic(TextUtils::class.java).use {
+                AngConfigManager.importBatchConfig(LINK, subscriptionId, append = false)
+            }
+        }
+    }
+
+    @Test
+    fun anImportForNoSubscriptionKeepsTheProfilesOfTheDefaultGroupAndTheSelectedOne() {
+        // PattNG: as a v2rayng:// link, a shared text and the QR code shortcut import.
+        val group = "SUB_SERVERS_$DEFAULT_SUBSCRIPTION_ID"
+        mainValues[group] = """["p1","p2"]"""
+        mainValues["SELECTED_SERVER"] = "p2"
+        stored("p1", "")
+        stored("p2", "")
+
+        assertEquals(1 to 0, importReplacing(""))
+
+        val imported = profileValues.keys.single { it !in setOf("p1", "p2") }
+        assertEquals("""["$imported","p1","p2"]""", mainValues[group])
+        assertEquals("p2", mainValues["SELECTED_SERVER"])
+        verify(profiles, never()).removeValuesForKeys(any())
+    }
+
+    @Test
+    fun anUpdateOfASubscriptionStillReplacesItsProfiles() {
+        mainValues["SUB_SERVERS_a"] = """["p1","p2"]"""
+        mainValues["SELECTED_SERVER"] = "p2"
+        stored("p1", "a")
+        stored("p2", "a")
+
+        assertEquals(1 to 0, importReplacing("a"))
+
+        val imported = profileValues.keys.single { it !in setOf("p1", "p2") }
+        assertEquals("""["$imported"]""", mainValues["SUB_SERVERS_a"])
+        assertEquals(imported, mainValues["SELECTED_SERVER"])
+        verify(profiles).removeValuesForKeys(arrayOf("p1", "p2"))
+    }
+
     companion object {
+        private const val LINK = "vless://12345678-1234-1234-1234-1234567890ab@vless.example.com:443?type=tcp&encryption=none#Imported"
+
         /**
          * A handle as a subclass mock: MMKV's lock, unlock and removeValuesForKeys, which the profile index lock and the
          * removal of payloads call, are native methods, which the default inline mock maker cannot stand in for.
@@ -774,6 +834,11 @@ class SubscriptionIndexTest {
                 MmkvManager.decodeServerRaw("test-initialize")
                 MmkvManager.decodeServerAffiliationInfo("test-initialize")
             }
+            // PattNG: the settings handle answers every read with the default passed to it, as an empty store does, and
+            // as those of CoreOutboundBuilderTest, CoreConfigManagerTest and UserAssetViewModelTest do: whichever binds
+            // the storage first, the others read the same ("Enable IPv6", on by default, in CoreOutboundBuilderTest).
+            whenever(settings.decodeBool(any(), any())).thenAnswer { it.getArgument<Boolean>(1) }
+            whenever(settings.decodeString(any(), any<String>())).thenAnswer { it.getArgument<String?>(1) }
         }
     }
 }

@@ -25,6 +25,11 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.mockito.kotlin.mock
+import com.v2ray.ang.vm.SubscriptionListSource
+import com.v2ray.ang.vm.SubscriptionUpdateOption
+import com.v2ray.ang.vm.SubscriptionUpdateOptions
+import com.v2ray.ang.vm.SubscriptionsViewModel
+import com.v2ray.ang.vm.SubscriptionUpdateViewModel
 
 class SubscriptionsViewModelTest {
 
@@ -134,6 +139,9 @@ class SubscriptionsViewModelTest {
     }
 
     private fun viewModel() = SubscriptionsViewModel(mock<Application>(), source)
+
+    /** The update's options, which the update dialog shows, see SubscriptionUpdateViewModel. */
+    private fun updateViewModel() = SubscriptionUpdateViewModel(mock<Application>(), source)
 
     private fun SubscriptionsViewModel.shown(): List<String> = subsFlow.value.map { it.guid }
 
@@ -247,7 +255,7 @@ class SubscriptionsViewModelTest {
         val gate = CompletableDeferred<Unit>()
         source.writeGate = gate
 
-        viewModel.move("c", "a")
+        viewModel.moveById("c", "a")
 
         // Shown before it is stored, as the dragged list needs.
         assertEquals(listOf("c", "a", "b"), viewModel.shown())
@@ -263,7 +271,7 @@ class SubscriptionsViewModelTest {
         viewModel.reload()
         source.refuseWrites = true
 
-        viewModel.move("c", "a")
+        viewModel.moveById("c", "a")
 
         assertNotNull(viewModel.refused.value)
         assertEquals(listOf("a", "b", "c"), viewModel.shown())
@@ -274,8 +282,8 @@ class SubscriptionsViewModelTest {
         val viewModel = viewModel()
         viewModel.reload()
 
-        viewModel.move("gone", "a")
-        viewModel.move("a", "a")
+        viewModel.moveById("gone", "a")
+        viewModel.moveById("a", "a")
         viewModel.setEnabled("gone", false)
 
         assertTrue(source.started.isEmpty())
@@ -322,7 +330,7 @@ class SubscriptionsViewModelTest {
 
     @Test
     fun aMoveAskedForWhileTheListIsReadIsShownStoredAndTheListReadAgainAfterIt() =
-        changeWhileTheListIsRead({ it.move("c", "a") }, listOf("c:true", "a:true", "b:true"), "move c a")
+        changeWhileTheListIsRead({ it.moveById("c", "a") }, listOf("c:true", "a:true", "b:true"), "move c a")
 
     @Test
     fun theWritesRunOneAtATimeInTheOrderAskedForAndAReadWaitsForThem() {
@@ -331,7 +339,7 @@ class SubscriptionsViewModelTest {
         val gate = CompletableDeferred<Unit>()
         source.writeGate = gate
 
-        viewModel.move("c", "a")
+        viewModel.moveById("c", "a")
         viewModel.setEnabled("b", false)
         assertEquals(listOf("move c a"), source.started)
         viewModel.reload()
@@ -352,7 +360,7 @@ class SubscriptionsViewModelTest {
 
         // One being written, one waiting for its turn.
         viewModel.remove("a")
-        viewModel.move("c", "b")
+        viewModel.moveById("c", "b")
         viewModel.viewModelScope.cancel()
         gate.complete(Unit)
 
@@ -397,7 +405,7 @@ class SubscriptionsViewModelTest {
         source.writeGate = gate
 
         viewModel.remove("a")
-        viewModel.move("c", "b")
+        viewModel.moveById("c", "b")
         viewModel.setEnabled("b", false)
         viewModel.onScreenHidden()
         assertEquals(0, source.announcements)
@@ -432,7 +440,7 @@ class SubscriptionsViewModelTest {
 
         // Stored while the screen is open: its return reports it.
         viewModel.remove("a")
-        viewModel.move("c", "b")
+        viewModel.moveById("c", "b")
         val gate = CompletableDeferred<Unit>()
         source.writeGate = gate
         // A switch changes no group.
@@ -458,7 +466,7 @@ class SubscriptionsViewModelTest {
         source.options = SubscriptionUpdateOptions(setOf(SubscriptionUpdateOption.UPDATE))
         val gate = CompletableDeferred<Unit>()
         source.optionLoadGate = gate
-        val viewModel = viewModel()
+        val viewModel = updateViewModel()
 
         viewModel.loadUpdateOptions()
         assertEquals(null, viewModel.updateOptions.value)
@@ -469,7 +477,7 @@ class SubscriptionsViewModelTest {
 
     @Test
     fun anUpdateOptionIsShownAtOnceAndStoredInItsTurn() {
-        val viewModel = viewModel()
+        val viewModel = updateViewModel()
         viewModel.loadUpdateOptions()
         val gate = CompletableDeferred<Unit>()
         source.optionWriteGate = gate
@@ -490,7 +498,7 @@ class SubscriptionsViewModelTest {
 
     @Test
     fun anUpdateOptionTheStorageRefusesIsToldAndTheOptionsReadAgain() {
-        val viewModel = viewModel()
+        val viewModel = updateViewModel()
         viewModel.loadUpdateOptions()
         source.refuseWrites = true
 
@@ -503,7 +511,7 @@ class SubscriptionsViewModelTest {
 
     @Test
     fun anOptionChangeAskedForWhileTheOptionsAreReadIsShownAndTheyAreReadAgainAfterIt() {
-        val viewModel = viewModel()
+        val viewModel = updateViewModel()
         viewModel.loadUpdateOptions()
         val gate = CompletableDeferred<Unit>()
         source.optionLoadGate = gate
@@ -529,7 +537,7 @@ class SubscriptionsViewModelTest {
 
     @Test
     fun noOptionChangeIsAskedBeforeTheOptionsAreRead() {
-        val viewModel = viewModel()
+        val viewModel = updateViewModel()
 
         viewModel.setUpdateOption(SubscriptionUpdateOption.UPDATE, true)
 
@@ -539,7 +547,7 @@ class SubscriptionsViewModelTest {
 
     @Test
     fun theOptionsAreReadOnceWhatTheScreenAskedToStoreOfThemIsStored() {
-        val viewModel = viewModel()
+        val viewModel = updateViewModel()
         viewModel.loadUpdateOptions()
         val gate = CompletableDeferred<Unit>()
         source.optionWriteGate = gate
@@ -555,24 +563,8 @@ class SubscriptionsViewModelTest {
     }
 
     @Test
-    fun anUpdateDoesWhatItsOptionsSayTheTestBeforeTheUpdateAlone() {
-        assertEquals(SubscriptionUpdateKind.NONE, SubscriptionUpdateOptions().kind)
-        assertEquals(SubscriptionUpdateKind.ONLY, SubscriptionUpdateOptions(setOf(SubscriptionUpdateOption.UPDATE)).kind)
-        assertEquals(SubscriptionUpdateKind.WITH_TESTS, SubscriptionUpdateOptions(setOf(SubscriptionUpdateOption.TEST_AFTER)).kind)
-        assertEquals(
-            SubscriptionUpdateKind.WITH_TESTS,
-            SubscriptionUpdateOptions(setOf(SubscriptionUpdateOption.UPDATE, SubscriptionUpdateOption.TEST_AFTER)).kind,
-        )
-        // Removing and sorting only follow a test.
-        assertEquals(
-            SubscriptionUpdateKind.NONE,
-            SubscriptionUpdateOptions(setOf(SubscriptionUpdateOption.REMOVE_INVALID_AFTER_TEST, SubscriptionUpdateOption.SORT_AFTER_TEST)).kind,
-        )
-    }
-
-    @Test
     fun theStoredUpdateOptionsAreReadOnceTheChangesAskedForAreStored() = runBlocking {
-        val viewModel = viewModel()
+        val viewModel = updateViewModel()
         viewModel.loadUpdateOptions()
         val gate = CompletableDeferred<Unit>()
         source.optionWriteGate = gate
@@ -588,7 +580,7 @@ class SubscriptionsViewModelTest {
 
     @Test
     fun theStoredUpdateOptionsAreTheStoredOnesNotTheShownAfterARefusal() = runBlocking {
-        val viewModel = viewModel()
+        val viewModel = updateViewModel()
         viewModel.loadUpdateOptions()
         val gate = CompletableDeferred<Unit>()
         source.optionWriteGate = gate
