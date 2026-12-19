@@ -42,12 +42,12 @@ class AppUpdateCheckerTest {
             "https://api.github.com/repos/rahimsabagh/McQueenVPN/releases/latest",
             AppConfig.APP_LATEST_RELEASE_API_URL,
         )
-        assertEquals("1.0.0-beta.4", com.v2ray.ang.BuildConfig.VERSION_NAME)
+        assertEquals("1.0.0-beta.5", com.v2ray.ang.BuildConfig.VERSION_NAME)
         assertNotNull(
             SemanticVersion.parse(com.v2ray.ang.BuildConfig.VERSION_NAME),
             "Expected BuildConfig.VERSION_NAME '${com.v2ray.ang.BuildConfig.VERSION_NAME}' to be a valid semantic version",
         )
-        assertEquals(764, com.v2ray.ang.BuildConfig.VERSION_CODE)
+        assertEquals(765, com.v2ray.ang.BuildConfig.VERSION_CODE)
         assertTrue(SemanticVersion.isNewer("1.0.0-beta.2", com.v2ray.ang.BuildConfig.VERSION_NAME)!!)
     }
 
@@ -55,34 +55,34 @@ class AppUpdateCheckerTest {
     fun `apk selector picks matching ABI or single universal release apk over HTTPS github domains`() {
         val multiAbiAssets = listOf(
             GitHubReleaseAsset(
-                name = "McQueenVPN-v1.0.0-beta.4-armeabi-v7a-release.apk",
-                downloadUrl = "https://github.com/rahimsabagh/McQueenVPN/releases/download/v1.0.0-beta.4/McQueenVPN-v1.0.0-beta.4-armeabi-v7a-release.apk",
+                name = "McQueenVPN-v1.0.0-beta.5-armeabi-v7a-release.apk",
+                downloadUrl = "https://github.com/rahimsabagh/McQueenVPN/releases/download/v1.0.0-beta.5/McQueenVPN-v1.0.0-beta.5-armeabi-v7a-release.apk",
             ),
             GitHubReleaseAsset(
-                name = "McQueenVPN-v1.0.0-beta.4-arm64-v8a-debug.apk",
-                downloadUrl = "https://github.com/rahimsabagh/McQueenVPN/releases/download/v1.0.0-beta.4/McQueenVPN-v1.0.0-beta.4-arm64-v8a-debug.apk",
+                name = "McQueenVPN-v1.0.0-beta.5-arm64-v8a-debug.apk",
+                downloadUrl = "https://github.com/rahimsabagh/McQueenVPN/releases/download/v1.0.0-beta.5/McQueenVPN-v1.0.0-beta.5-arm64-v8a-debug.apk",
             ),
             GitHubReleaseAsset(
-                name = "McQueenVPN-v1.0.0-beta.4-arm64-v8a-release.apk",
-                downloadUrl = "https://github.com/rahimsabagh/McQueenVPN/releases/download/v1.0.0-beta.4/McQueenVPN-v1.0.0-beta.4-arm64-v8a-release.apk",
+                name = "McQueenVPN-v1.0.0-beta.5-arm64-v8a-release.apk",
+                downloadUrl = "https://github.com/rahimsabagh/McQueenVPN/releases/download/v1.0.0-beta.5/McQueenVPN-v1.0.0-beta.5-arm64-v8a-release.apk",
             ),
             GitHubReleaseAsset(
-                name = "McQueenVPN-v1.0.0-beta.4-universal-release.apk",
-                downloadUrl = "https://github.com/rahimsabagh/McQueenVPN/releases/download/v1.0.0-beta.4/McQueenVPN-v1.0.0-beta.4-universal-release.apk",
+                name = "McQueenVPN-v1.0.0-beta.5-universal-release.apk",
+                downloadUrl = "https://github.com/rahimsabagh/McQueenVPN/releases/download/v1.0.0-beta.5/McQueenVPN-v1.0.0-beta.5-universal-release.apk",
             ),
             GitHubReleaseAsset(
                 name = "SHA256SUMS.txt",
-                downloadUrl = "https://github.com/rahimsabagh/McQueenVPN/releases/download/v1.0.0-beta.4/SHA256SUMS.txt",
+                downloadUrl = "https://github.com/rahimsabagh/McQueenVPN/releases/download/v1.0.0-beta.5/SHA256SUMS.txt",
             ),
         )
         val pickedArm64 = GitHubReleaseParser.selectBestApkAsset(multiAbiAssets, listOf("arm64-v8a", "armeabi-v7a"))
-        assertEquals("McQueenVPN-v1.0.0-beta.4-arm64-v8a-release.apk", pickedArm64?.name)
+        assertEquals("McQueenVPN-v1.0.0-beta.5-arm64-v8a-release.apk", pickedArm64?.name)
 
         val pickedArm32 = GitHubReleaseParser.selectBestApkAsset(multiAbiAssets, listOf("armeabi-v7a"))
-        assertEquals("McQueenVPN-v1.0.0-beta.4-armeabi-v7a-release.apk", pickedArm32?.name)
+        assertEquals("McQueenVPN-v1.0.0-beta.5-armeabi-v7a-release.apk", pickedArm32?.name)
 
         val pickedUniversalFallback = GitHubReleaseParser.selectBestApkAsset(multiAbiAssets, listOf("x86_64"))
-        assertEquals("McQueenVPN-v1.0.0-beta.4-universal-release.apk", pickedUniversalFallback?.name)
+        assertEquals("McQueenVPN-v1.0.0-beta.5-universal-release.apk", pickedUniversalFallback?.name)
 
         // Single generic release APK (matches live rahimsabagh/McQueenVPN release asset naming)
         val singleReleaseAssets = listOf(
