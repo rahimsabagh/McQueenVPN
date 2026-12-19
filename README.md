@@ -1,6 +1,6 @@
 # McQueen VPN
 
-**Version:** `1.0.0-beta.4` (`versionCode` 764)  
+**Version:** `1.0.0-beta.5` (`versionCode` 765)  
 **Package ID:** `com.aistudio.mcqueenvpn.rmqvpn`
 
 McQueen VPN is a minimalist, user-friendly Android VPN built with Kotlin and Jetpack Compose. It is designed around a one-tap workflow—open the app, pick a country, and tap Connect—while automatically managing server probing, dual-engine routing (Xray-core and Aether), first-run WARP identity registration, and same-country failover behind the scenes.
@@ -46,14 +46,14 @@ McQueen VPN is a minimalist, user-friendly Android VPN built with Kotlin and Jet
 
 > **Note for CI / Container Environments:** If the Gradle wrapper (`./gradlew`) is unavailable or restricted in your build environment, invoke the pre-installed `gradle` binary directly (e.g., `gradle :app:assembleDebug`).
 
-### Install Pre-Built Beta APK (`v1.0.0-beta.4`)
+### Install Pre-Built Beta APK (`v1.0.0-beta.5`)
 
 1. Download the matching APK for your device from the release assets:
-   - `McQueenVPN-v1.0.0-beta.4-arm64-v8a-release.apk` (recommended for 64-bit ARM phones/tablets)
-   - `McQueenVPN-v1.0.0-beta.4-armeabi-v7a-release.apk` (for 32-bit ARM Android 10+ devices)
-   - `McQueenVPN-v1.0.0-beta.4-universal-release.apk` (universal ARM fallback)
+   - `McQueenVPN-v1.0.0-beta.5-arm64-v8a-release.apk` (recommended for 64-bit ARM phones/tablets)
+   - `McQueenVPN-v1.0.0-beta.5-armeabi-v7a-release.apk` (for 32-bit ARM Android 10+ devices)
+   - `McQueenVPN-v1.0.0-beta.5-universal-release.apk` (universal ARM fallback)
 2. Verify the SHA-256 checksum against `SHA256SUMS.txt`.
-3. Install on an Android 10+ device (enable installation from your browser or file manager if prompted, or install via `adb install McQueenVPN-v1.0.0-beta.4-arm64-v8a-release.apk`).
+3. Install on an Android 10+ device (enable installation from your browser or file manager if prompted, or install via `adb install McQueenVPN-v1.0.0-beta.5-arm64-v8a-release.apk`).
 
 ---
 
@@ -66,9 +66,9 @@ McQueen VPN is a minimalist, user-friendly Android VPN built with Kotlin and Jet
 
 ---
 
-## Known Limitations (`1.0.0-beta.4`)
+## Known Limitations (`1.0.0-beta.5`)
 
-- **Pre-release Beta Status:** This is an active beta release (`v1.0.0-beta.4`). Broad physical-device compatibility across OEMs, carriers, and restrictive network environments is still being validated.
+- **Pre-release Beta Status:** This is an active beta release (`v1.0.0-beta.5`). Broad physical-device compatibility across OEMs, carriers, and restrictive network environments is still being validated.
 - **Release Signing Keystore:** Release signing credentials are kept outside the public repository in GitHub Actions secrets (`RELEASE_KEYSTORE_BASE64`, `RELEASE_STORE_PASSWORD`, `RELEASE_KEY_ALIAS`, `RELEASE_KEY_PASSWORD`); `:app:assembleRelease` and `:app:bundleRelease` fail fast if signing credentials are not provided.
 - **Background Manifest Sync Timing:** Periodic WorkManager synchronization is configured for 30-minute intervals, but exact execution timing is governed by Android battery optimizations and Doze mode.
 
