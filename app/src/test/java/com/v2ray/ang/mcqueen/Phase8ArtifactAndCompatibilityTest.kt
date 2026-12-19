@@ -230,8 +230,8 @@ class Phase8ArtifactAndCompatibilityTest {
                 content.contains("debug.apk\" \"dist/app-release.apk\""),
                 "$relPath must never copy a debug APK to dist/app-release.apk"
             )
-            assertTrue(content.contains("v1.0.0-beta.4"), "$relPath must default to v1.0.0-beta.4")
-            assertTrue(content.contains("expected_vcode=\"764\""), "$relPath must validate versionCode 764")
+            assertTrue(content.contains("v1.0.0-beta.5"), "$relPath must default to v1.0.0-beta.5")
+            assertTrue(content.contains("expected_vcode=\"765\""), "$relPath must validate versionCode 765")
             assertTrue(content.contains("chmod 600"), "$relPath must restrict keystore permissions")
             assertTrue(content.contains("rm -f \"\$RUNNER_TEMP/release.jks\""), "$relPath must clean up temporary keystore")
             assertTrue(content.contains("-c -P 16 -v 4"), "$relPath must validate 16 KB zipalign")
