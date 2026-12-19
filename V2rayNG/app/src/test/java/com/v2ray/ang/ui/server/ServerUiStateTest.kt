@@ -19,6 +19,7 @@ import org.junit.jupiter.api.Assertions.assertNotEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import com.v2ray.ang.ui.mobile.server.ServerUiState
 
 class ServerUiStateTest {
 
@@ -488,11 +489,11 @@ class ServerUiStateTest {
     }
 
     @Test
-    fun theMasqueServerNameStartsAtWwwCloudflareComAndIsKeptWhateverTheProtocol() {
+    fun theMasqueServerNameStartsAtWwwChessComAndIsKeptWhateverTheProtocol() {
         val profile = ProfileItem.create(EConfigType.AETHER)
         val state = ServerUiState.from(profile)
         // Shown filled in, before anything is set.
-        assertEquals("www.cloudflare.com", state.aetherMasqueSni)
+        assertEquals("www.chess.com", state.aetherMasqueSni)
 
         state.aetherMasqueSni = "consumer-masque.cloudflareclient.com"
         for (protocol in AetherProtocol.entries) {
@@ -505,7 +506,7 @@ class ServerUiStateTest {
         // A field left empty is the default again.
         state.aetherMasqueSni = " "
         assertNull(state.toProfileItem(profile).aetherMasqueSni)
-        assertEquals("www.cloudflare.com", ServerUiState.from(state.toProfileItem(profile)).aetherMasqueSni)
+        assertEquals("www.chess.com", ServerUiState.from(state.toProfileItem(profile)).aetherMasqueSni)
         // Only an Aether profile carries one.
         val vless = ServerUiState.from(ProfileItem.create(EConfigType.VLESS))
         assertNull(vless.toProfileItem(ProfileItem.create(EConfigType.VLESS)).aetherMasqueSni)
@@ -618,5 +619,83 @@ class ServerUiStateTest {
         assertEquals("", none.obfsPassword)
         assertNull(none.minPacketSize)
         assertNull(none.maxPacketSize)
+    }
+
+    @Test
+    fun theOpenerTheTacticsAndNat64AreStoredOnlyWhenSet() {
+        val profile = ProfileItem.create(EConfigType.AETHER)
+        val state = ServerUiState.from(profile)
+        assertEquals("auto", state.aetherOpener)
+        assertEquals("auto", state.aetherPsiphonTactics)
+        assertEquals("", state.aetherNat64)
+        assertNull(state.toProfileItem(profile).aetherOpener)
+        assertNull(state.toProfileItem(profile).aetherNat64)
+
+        state.aetherOpener = "quic-v2"
+        state.aetherProtocol = AetherProtocol.WG_OVER_MASQUE.type
+        state.aetherNat64 = "NL"
+        state.aetherPsiphon = AetherPsiphon.CHAIN.type
+        state.aetherPsiphonTactics = "off"
+        val stored = state.toProfileItem(profile)
+        assertEquals("quic-v2", stored.aetherOpener)
+        assertEquals("NL", stored.aetherNat64)
+        assertEquals("off", stored.aetherPsiphonTactics)
+        val reloaded = ServerUiState.from(stored)
+        assertEquals("quic-v2", reloaded.aetherOpener)
+        assertEquals("NL", reloaded.aetherNat64)
+        assertEquals("off", reloaded.aetherPsiphonTactics)
+        // Automatic is stored as nothing.
+        reloaded.aetherOpener = "auto"
+        reloaded.aetherPsiphonTactics = "auto"
+        assertNull(reloaded.toProfileItem(stored).aetherOpener)
+        assertNull(reloaded.toProfileItem(stored).aetherPsiphonTactics)
+    }
+
+    @Test
+    fun theHandshakeRegionShowsWhereTheCoreTakesItAndKeepsPsiphonsSettingsButTheExitCountry() {
+        val profile = ProfileItem.create(EConfigType.AETHER).apply { aetherProtocol = AetherProtocol.MASQUE.type }
+        val state = ServerUiState.from(profile)
+        assertEquals("", state.aetherHandshakeVia)
+        assertTrue(state.aetherTakesHandshakeVia)
+        assertFalse(state.aetherUsesPsiphon)
+
+        state.aetherHandshakeVia = "DE"
+        state.aetherPsiphonMode = "cdn"
+        state.aetherPsiphonTactics = "on"
+        state.aetherPsiphonRegion = "NL"
+        assertTrue(state.aetherUsesPsiphon)
+        val stored = state.toProfileItem(profile)
+        assertEquals("DE", stored.aetherHandshakeVia)
+        assertNull(stored.aetherPsiphon)
+        assertEquals("cdn", stored.aetherPsiphonMode)
+        assertEquals("on", stored.aetherPsiphonTactics)
+        // The exit country is Psiphon's own alone.
+        assertNull(stored.aetherPsiphonRegion)
+        assertEquals("DE", ServerUiState.from(stored).aetherHandshakeVia)
+
+        // Over IPv6, alone or beside IPv4, the core takes one as over IPv4, and Psiphon's settings stay.
+        for (ip in listOf(AetherIpVersion.V6, AetherIpVersion.DUAL)) {
+            val over = ServerUiState.from(stored).apply { aetherIpVersion = ip.type }
+            assertTrue(over.aetherTakesHandshakeVia, ip.type)
+            assertEquals("cdn", over.toProfileItem(stored).aetherPsiphonMode, ip.type)
+        }
+        // Over HTTP/2, with WireGuard, or with Tor or Psiphon alone or around the tunnel, the core takes none.
+        val shapes = listOf<ServerUiState.() -> Unit>(
+            { aetherTransport = AetherTransport.HTTP2.type },
+            { aetherProtocol = AetherProtocol.WIREGUARD.type },
+            { aetherTor = AetherTor.ONLY.type },
+            { aetherPsiphon = AetherPsiphon.REVERSE.type },
+        )
+        for (shape in shapes) {
+            assertFalse(ServerUiState.from(stored).apply(shape).aetherTakesHandshakeVia)
+        }
+        // Without Psiphon of its own or a handshake made through it, Psiphon's settings are not kept.
+        val idle = ServerUiState.from(stored).apply { aetherTransport = AetherTransport.HTTP2.type }
+        assertFalse(idle.aetherUsesPsiphon)
+        assertNull(idle.toProfileItem(stored).aetherPsiphonMode)
+        assertNull(idle.toProfileItem(stored).aetherPsiphonTactics)
+        // A region that is no region brings no Psiphon either.
+        val blank = ServerUiState.from(profile).apply { aetherHandshakeVia = " " }
+        assertFalse(blank.aetherUsesPsiphon)
     }
 }

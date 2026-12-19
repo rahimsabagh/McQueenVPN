@@ -7,6 +7,8 @@ import com.v2ray.ang.enums.EConfigType
 import com.v2ray.ang.fmt.AetherFmt
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
+import com.v2ray.ang.ui.mobile.server.EditorMessage
+import com.v2ray.ang.ui.mobile.server.messageOfAetherProblem
 
 class AetherProblemsTest {
 
@@ -31,6 +33,7 @@ class AetherProblemsTest {
             AetherFmt.Problem.INVALID_FRAGMENT to R.string.aether_invalid_fragment,
             AetherFmt.Problem.INVALID_DNS to R.string.aether_invalid_dns,
             AetherFmt.Problem.INVALID_EXIT_LOC to R.string.aether_invalid_exit_loc,
+            AetherFmt.Problem.INVALID_NAT64 to R.string.aether_invalid_nat64,
             AetherFmt.Problem.INVALID_ECH_DNS to R.string.aether_invalid_ech_dns,
             AetherFmt.Problem.INVALID_ECH_DOMAIN to R.string.aether_invalid_ech_domain,
             AetherFmt.Problem.PSIPHON_NEEDS_MASQUE to R.string.aether_psiphon_needs_masque,

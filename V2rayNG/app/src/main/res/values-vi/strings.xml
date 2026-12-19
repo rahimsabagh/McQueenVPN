@@ -147,6 +147,10 @@
     <string name="server_lab_bandwidth_up">Băng thông tải lên (đơn vị hỗ trợ: k/m/g/t)</string>
     <string name="server_lab_xhttp_mode">Chế độ XHTTP</string>
     <string name="server_lab_xhttp_extra">JSON thô của XHTTP Extra, định dạng: { XHTTPObject }</string>
+    <string name="server_lab_xdrive_service">Dịch vụ xdrive</string>
+    <string name="server_lab_xdrive_remote_folder">Thư mục từ xa xdrive</string>
+    <string name="server_lab_xdrive_secrets">Khóa bí mật xdrive, phân tách bằng dấu phẩy (Google Drive: ClientID,ClientSecret,RefreshToken; S3: AccessKey,SecretKey[,SessionToken])</string>
+    <string name="server_lab_xdrive_extra">JSON thô của xdrive Extra, định dạng: { XDriveObject } (s3, template, xmux…)</string>
     <string name="server_lab_final_mask">JSON thô của finalMask, định dạng: { FinalMaskObject }</string>
     <string name="preset_replace_title">Thay %1$s?</string>
     <string name="preset_replace_message">%1$s hiện tại không có trong danh sách và sẽ bị mất. Thay bằng %2$s?</string>
@@ -205,6 +209,7 @@
     <string name="title_core_settings">Cài đặt lõi</string>
     <string name="title_vpn_settings">Cài đặt VPN</string>
     <string name="title_pref_per_app_proxy">Proxy theo từng ứng dụng</string>
+    <string name="action_info">Thông tin</string>
     <string name="summary_pref_per_app_proxy">Thông thường: ứng dụng đã chọn dùng proxy, ứng dụng chưa chọn kết nối trực tiếp;\nChế độ bỏ qua: ứng dụng đã chọn kết nối trực tiếp, ứng dụng chưa chọn dùng proxy.\nTrong trình đơn có tùy chọn tự động chọn các ứng dụng sẽ dùng proxy.</string>
     <string name="title_pref_is_booted">Kết nối sau khi thiết bị khởi động</string>
     <string name="summary_pref_is_booted">Tự động kết nối với máy chủ đã chọn sau khi thiết bị khởi động. Android có thể hạn chế khởi chạy trong nền.</string>
@@ -215,9 +220,9 @@
 
     <string name="subscription_updater_job_tips">Tác vụ sẽ chạy trong nền và thông tin tiến độ sẽ hiển thị trong thông báo.</string>
     <string name="title_pref_auto_test_after_update_subscription">Tự động kiểm tra sau khi cập nhật đăng ký</string>
-    <string name="summary_pref_auto_test_after_update_subscription">Quá trình kiểm tra tự động mất nhiều thời gian. Nếu bật, tác vụ sẽ chạy trong nền; nếu không, tác vụ sẽ chạy trên trang hiện tại.</string>
+    <string name="summary_pref_auto_test_after_update_subscription">Quá trình kiểm tra tự động mất nhiều thời gian.</string>
     <string name="title_pref_auto_remove_invalid_after_test">Tự động xóa cấu hình không hợp lệ sau khi kiểm tra</string>
-    <string name="summary_pref_auto_remove_invalid_after_test">Kết quả kiểm tra có thể không chính xác; cấu hình đã xóa không thể khôi phục.</string>
+    <string name="summary_pref_auto_remove_invalid_after_test">Cấu hình đã xóa không thể khôi phục.</string>
     <string name="title_pref_auto_sort_after_test">Tự động sắp xếp sau khi kiểm tra</string>
     <string name="summary_pref_auto_sort_after_test">Kết quả kiểm tra có thể không chính xác;</string>
 
@@ -266,6 +271,14 @@
 
     <string name="title_pref_domestic_dns">DNS cho kết nối trực tiếp (không bắt buộc)</string>
     <string name="summary_pref_domestic_dns" translatable="false">DNS</string>
+
+    <string name="title_pref_dns_validate_region">Validate Region</string>
+    <string name="summary_pref_dns_validate_region">Check the region of local DNS results and fall back to remote DNS on mismatch.</string>
+
+    <string name="title_dns_parallel_query">DNS Parallel Query</string>
+    <string name="summary_dns_parallel_query">Query multiple DNS servers in parallel and use the fastest response.</string>
+    <string name="title_dns_serve_stale">DNS Serve Stale</string>
+    <string name="summary_dns_serve_stale">When enabled, reduces DNS lookup waits; expired results are still used while the latest result is fetched.</string>
 
     <string name="title_pref_dns_hosts">Ánh xạ máy chủ DNS (định dạng: domain:address,…)</string>
     <string name="summary_pref_dns_hosts">domain:address,…</string>
@@ -361,6 +374,9 @@
     <string name="title_del_invalid_config">Xoá cấu hình lỗi</string>
     <string name="title_export_all">Xuất cấu hình vào bảng tạm</string>
     <string name="title_sub_setting">Gói đăng ký</string>
+    <string name="action_add_subscription">Thêm gói đăng ký</string>
+    <string name="action_share">Chia sẻ</string>
+    <string name="action_update_subscriptions">Cập nhật các gói đăng ký</string>
     <string name="sub_setting_remarks">Tên gói đăng ký</string>
     <string name="sub_setting_url">URL gói đăng ký (không bắt buộc)</string>
     <string name="sub_setting_user_agent" translatable="false">User Agent</string>
@@ -380,6 +396,7 @@
     <string name="toast_invalid_update_interval">Khoảng thời gian cập nhật không hợp lệ. Giá trị tối thiểu là 15 phút.</string>
     <string name="toast_invalid_override_port">Cổng ghi đè không hợp lệ. Hãy dùng giá trị từ 1 đến 65535.</string>
     <string name="title_sub_update">Cập nhật gói đăng ký</string>
+    <string name="title_sub_update_more">Cập nhật gói đăng ký (Thêm)</string>
     <string name="title_ping_all_server">Kiểm tra độ trễ TCP (TCPing)</string>
     <string name="title_real_ping_all_server">Kiểm tra độ trễ thực</string>
     <string name="title_user_asset_setting">Tệp tài nguyên</string>
@@ -420,6 +437,7 @@
     <string name="routing_settings_import_rulesets_from_qrcode">Nhập bộ quy tắc từ mã QR</string>
     <string name="routing_settings_export_rulesets_to_clipboard">Xuất bộ quy tắc vào bảng tạm</string>
     <string name="routing_settings_locked">Đã khóa; giữ quy tắc này khi nhập cài đặt sẵn</string>
+    <string name="routing_settings_enable_rule">Bật quy tắc</string>
     <string name="routing_settings_domain" translatable="false">domain</string>
     <string name="routing_settings_ip" translatable="false">ip</string>
     <string name="routing_settings_process">process (tên gói — chỉ được hỗ trợ khi dùng Xray TUN, bật routeOnly và chạy Android 10+)</string>
@@ -445,6 +463,7 @@
 
     <string name="import_subscription_success">Nhập gói đăng ký thành công!</string>
     <string name="import_subscription_failure">Nhập gói đăng ký không thành công!</string>
+    <string name="title_pref_hysteria_port_hopping_interval">Port Hopping Interval (seconds or min-max)</string>
     <string name="title_observatory_settings">Cài đặt giám sát kết nối (Observatory)</string>
     <string name="title_pref_observatory_least_ping_interval">Khoảng thời gian leastPing</string>
     <string name="title_pref_observatory_least_load_interval">Khoảng thời gian leastLoad</string>
@@ -562,6 +581,7 @@
     <string name="acc_stop">Dừng dịch vụ</string>
     <string name="acc_back">Quay lại</string>
     <string name="acc_search">Tìm kiếm</string>
+    <string name="acc_invalid_field_value">Giá trị không hợp lệ</string>
     <string name="acc_add">Thêm cấu hình</string>
     <string name="acc_more">Tùy chọn khác</string>
     <string name="acc_selected_server">Selected</string>
@@ -593,6 +613,7 @@
     <string name="aether_lab_protocol">Giao thức</string>
     <string name="aether_lab_transport">Truyền tải</string>
     <string name="aether_lab_masque_sni">Tên máy chủ MASQUE (SNI)</string>
+    <string name="aether_hint_masque_sni">Một tên, danh sách phân cách bằng dấu phẩy, hoặc auto cho các tên riêng của Cloudflare; lần quét đặt tên đã phản hồi lên đầu</string>
     <string name="aether_lab_scan_mode">Chế độ quét</string>
     <string name="aether_lab_obfuscation">Làm rối</string>
     <string name="aether_lab_ip_version">Phiên bản IP</string>
@@ -618,6 +639,7 @@
     <string name="aether_lab_wiw_inner">Chặng trong</string>
     <string name="aether_hint_endpoint">Để trống để quét</string>
     <string name="aether_hint_gool_peer">Để trống để dùng endpoint do WARP cấp</string>
+    <string name="aether_hint_nat64">Cách WireGuard đến endpoint của nó. Mặc định: qua một NAT64 công cộng ở NL, GB, FI hoặc US mà vị trí đầu ra cho phép, quốc gia của nó trở thành đầu ra. off kết nối trực tiếp; hoặc nhập quốc gia (NL,GB) hay tiền tố IPv6 /96</string>
     <string name="aether_action_scan">Tìm máy chủ</string>
     <string name="aether_action_scanning">Đang quét…</string>
     <string name="aether_scan_success">Đã tìm thấy máy chủ</string>
@@ -636,11 +658,16 @@
     <string name="aether_listen_port_shared">Lệnh Aether bảo lõi lắng nghe trên %1$d bằng hai trình lắng nghe của nó (trình lắng nghe mà lệnh bỏ qua vẫn lắng nghe: trình mà ứng dụng kết nối tới nằm trên cổng lắng nghe của Aether, các trình khác nằm trên cổng mặc định của lõi: 1819, 1820 hoặc 1821); hãy cho mỗi trình lắng nghe một cổng riêng</string>
     <string name="aether_lab_psiphon">Psiphon</string>
     <string name="aether_lab_psiphon_mode">Kết nối Psiphon</string>
+    <string name="aether_lab_psiphon_tactics">Chiến thuật Psiphon</string>
+    <string name="aether_hint_psiphon_tactics">Các thiết lập Psiphon tải về cho mạng của bạn trước khi kết nối. Chế độ tự động để chúng tắt, vì ở đây Psiphon luôn chạy sau proxy</string>
     <string name="aether_lab_psiphon_cdn_ips">IP CDN fronting</string>
     <string name="aether_lab_psiphon_cdn_sni">Tên máy chủ CDN fronting (SNI)</string>
     <string name="aether_hint_psiphon_list">Cách nhau bằng dấu phẩy; để trống để dùng danh sách có sẵn</string>
     <string name="aether_lab_psiphon_region">Quốc gia đầu ra</string>
     <string name="aether_psiphon_region_any">Bất kỳ quốc gia nào</string>
+    <string name="aether_lab_handshake_via">Bắt tay qua Psiphon</string>
+    <string name="aether_handshake_via_off">Tắt</string>
+    <string name="aether_hint_handshake_via">Psiphon ở quốc gia này thực hiện bắt tay HTTP/3; sau đó kết nối chuyển sang đường truyền của bạn với tốc độ tối đa, còn đầu ra WARP vẫn ở quốc gia đó. Psiphon ở đó phải đến được cùng nút Cloudflare mà đường truyền của bạn đến (từ Iran, DE đến được). Kết nối mất nhiều thời gian hơn</string>
     <string name="aether_lab_psiphon_bundled_list">Bắt đầu từ danh sách máy chủ kèm theo ứng dụng</string>
     <string name="aether_hint_psiphon_bundled_list">Bật: Psiphon thử ngay các máy chủ trong psiphon_servers.dat và chỉ tải danh sách mới khi chúng thất bại. Tắt: tải danh sách mới trước lần kết nối đầu tiên, nên danh sách phải truy cập được, chẳng hạn qua WARP</string>
     <string name="aether_action_clear_psiphon">Xóa dữ liệu Psiphon</string>
@@ -665,13 +692,14 @@
     <string name="aether_lab_ech_domain">Tên miền ECH</string>
     <string name="aether_invalid_ech_dns">DNS cho ECH phải là udp://IP, tcp://IP hoặc địa chỉ https:// của máy chủ DNS-over-HTTPS</string>
     <string name="aether_invalid_ech_domain">Tên miền ECH phải là một tên miền, ví dụ cloudflare-ech.com</string>
-    <string name="aether_invalid_masque_sni">Tên máy chủ MASQUE (SNI) phải là một tên miền, ví dụ www.cloudflare.com</string>
+    <string name="aether_invalid_masque_sni">Tên máy chủ MASQUE (SNI) phải là một tên miền, ví dụ www.chess.com, một danh sách tên miền phân cách bằng dấu phẩy, hoặc auto</string>
     <string name="aether_lab_dns">DNS trong đường hầm</string>
     <string name="aether_hint_dns">Phân cách bằng dấu phẩy; để trống để dùng 1.1.1.1 và 1.0.0.1</string>
     <string name="aether_invalid_dns">Hãy nhập địa chỉ máy phân giải như 1.1.1.1 hoặc 10.0.0.1:5353, phân cách bằng dấu phẩy</string>
     <string name="aether_lab_exit_loc">Vị trí đầu ra</string>
     <string name="aether_hint_exit_loc">DE,SE chỉ cho phép các nước đó; !IR,RU từ chối các nước đó; để trống chấp nhận mọi nơi</string>
     <string name="aether_invalid_exit_loc">Hãy nhập mã quốc gia hai chữ cái, phân cách bằng dấu phẩy, thêm ! ở đầu để từ chối</string>
+    <string name="aether_invalid_nat64">NAT64 chỉ nhận off, các quốc gia NL, GB, FI và US, hoặc tiền tố IPv6 /96, phân cách bằng dấu phẩy</string>
     <string name="aether_lab_tor_relays">Nguồn bridge</string>
     <string name="aether_lab_other_settings">Cài đặt khác</string>
     <string name="aether_lab_command">Lệnh Aether</string>
@@ -717,6 +745,8 @@
     <string name="aether_keys_lab_enroll_address">Địa chỉ API</string>
     <string name="aether_keys_hint_ech">Ẩn tên máy chủ trong các yêu cầu tới WARP API; không có khóa ECH dùng được thì không yêu cầu khóa WARP nào</string>
     <string name="aether_lab_fingerprint">Fingerprint</string>
+    <string name="aether_lab_opener">Gói mở đầu</string>
+    <string name="aether_hint_opener">Được gửi trước mỗi lần bắt tay HTTP/3, để mạng chặn các luồng UDP lạ cho nó đi qua như một cuộc gọi</string>
     <string name="aether_keys_invalid_enroll_address">Địa chỉ API phải là địa chỉ IP hoặc tên miền, có hoặc không có cổng, ví dụ 188.114.97.6:443 hoặc [2606:4700::1]:8443</string>
     <string name="aether_keys_lab_api_sni">Tên máy chủ API (SNI)</string>
     <string name="aether_keys_lab_api_host">Host API</string>
@@ -776,6 +806,17 @@
         <item>Chỉ qua CDN</item>
         <item>Chỉ trực tiếp</item>
     </string-array>
+    <string-array name="aether_opener_entries">
+        <item>Tự động</item>
+        <item>STUN</item>
+        <item>QUIC v2</item>
+        <item>Tắt</item>
+    </string-array>
+    <string-array name="aether_psiphon_tactics_entries">
+        <item>Tự động</item>
+        <item>Tắt</item>
+        <item>Bật</item>
+    </string-array>
     <string-array name="aether_tor_entries">
         <item>Tắt</item>
         <item>WARP → Tor</item>
@@ -806,4 +847,9 @@
     <string name="sub_info_open_page">Mở trang thông tin đăng ký</string>
     <string name="sub_info_unlimited">Không giới hạn</string>
 
+    <string name="action_exit">Thoát</string>
+    <string name="action_back">Quay lại</string>
+    <string name="action_more">Thêm</string>
+    <string name="action_clear">Xoá</string>
+    <string name="connection_connected_tv">Đã kết nối</string>
 </resources>

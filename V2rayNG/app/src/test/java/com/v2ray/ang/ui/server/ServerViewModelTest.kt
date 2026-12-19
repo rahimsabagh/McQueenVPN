@@ -4,7 +4,7 @@ import android.app.Application
 import com.v2ray.ang.R
 import com.v2ray.ang.dto.entities.ProfileItem
 import com.v2ray.ang.enums.EConfigType
-import com.v2ray.ang.ui.base.EditorOutcome
+import com.v2ray.ang.vm.EditorOutcome
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -20,8 +20,9 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.mockito.kotlin.mock
+import com.v2ray.ang.vm.ServerViewModel
 
-class ServerEditorViewModelTest {
+class ServerViewModelTest {
 
     private val source = FakeProfileEditorSource()
 
@@ -38,7 +39,7 @@ class ServerEditorViewModelTest {
     }
 
     private fun viewModel(guid: String = "", subscriptionId: String? = null, serviceRunning: Boolean = false, type: EConfigType = EConfigType.VLESS) =
-        ServerEditorViewModel(mock<Application>(), source, guid, subscriptionId, type, serviceRunning)
+        ServerViewModel(mock<Application>(), source, guid, subscriptionId, type, serviceRunning)
 
     private fun vless(name: String, subscription: String = "") = ProfileItem.create(EConfigType.VLESS).apply {
         remarks = name
@@ -57,7 +58,7 @@ class ServerEditorViewModelTest {
         val viewModel = viewModel(subscriptionId = "sub")
         val built = vless("new")
 
-        viewModel.save(built)
+        viewModel.saveServer(built)
 
         assertEquals(EditorOutcome.Saved("guid-1"), viewModel.outcome.value)
         assertSame(built, source.stored.getValue("guid-1"))
@@ -65,7 +66,7 @@ class ServerEditorViewModelTest {
 
         // As when the screen, recreated before it closed, is saved again: the profile it stored is written over.
         viewModel.onOutcomeHandled()
-        viewModel.save(vless("renamed"))
+        viewModel.saveServer(vless("renamed"))
 
         assertEquals(EditorOutcome.Saved("guid-1"), viewModel.outcome.value)
         assertEquals(listOf("guid-1", "guid-1"), source.saves)
@@ -79,7 +80,7 @@ class ServerEditorViewModelTest {
         val viewModel = viewModel(guid = "vless-guid", subscriptionId = "sub")
 
         // The screen builds the profile on the one it was opened on, which carries its subscription.
-        viewModel.save(vless("edited", subscription = "own"))
+        viewModel.saveServer(vless("edited", subscription = "own"))
 
         assertEquals(EditorOutcome.Saved("vless-guid"), viewModel.outcome.value)
         assertEquals(listOf("vless-guid"), source.saves)
@@ -91,7 +92,7 @@ class ServerEditorViewModelTest {
     fun aProfileSavedOutsideASubscriptionGetsNone() {
         val viewModel = viewModel()
 
-        viewModel.save(vless("new"))
+        viewModel.saveServer(vless("new"))
 
         assertEquals("", source.stored.getValue("guid-1").subscriptionId)
     }
@@ -102,8 +103,8 @@ class ServerEditorViewModelTest {
         source.saveGate = gate
         val viewModel = viewModel()
 
-        viewModel.save(vless("new"))
-        viewModel.save(vless("new"))
+        viewModel.saveServer(vless("new"))
+        viewModel.saveServer(vless("new"))
         gate.complete(Unit)
 
         assertEquals(listOf("guid-1"), source.saves)
@@ -116,7 +117,7 @@ class ServerEditorViewModelTest {
         source.saveGate = gate
         val viewModel = viewModel()
 
-        viewModel.save(vless("new"))
+        viewModel.saveServer(vless("new"))
         assertFalse(viewModel.leaveScreen())
         gate.complete(Unit)
 
@@ -152,7 +153,7 @@ class ServerEditorViewModelTest {
         source.saveGate = gate
         val viewModel = viewModel(guid = "vless-guid")
 
-        viewModel.save(vless("edited"))
+        viewModel.saveServer(vless("edited"))
         viewModel.delete()
         gate.complete(Unit)
 
@@ -176,7 +177,7 @@ class ServerEditorViewModelTest {
         source.refuseWrites = true
         val viewModel = viewModel()
 
-        viewModel.save(vless("new"))
+        viewModel.saveServer(vless("new"))
 
         assertEquals(EditorOutcome.Refused(R.string.toast_failure), viewModel.outcome.value)
         assertTrue(source.stored.isEmpty())
@@ -185,7 +186,7 @@ class ServerEditorViewModelTest {
         // part of is written over, not stored a second time.
         viewModel.onOutcomeHandled()
         source.refuseWrites = false
-        viewModel.save(vless("new"))
+        viewModel.saveServer(vless("new"))
 
         assertEquals(EditorOutcome.Saved("guid-1"), viewModel.outcome.value)
         assertEquals(listOf("guid-1", "guid-1"), source.saves)
