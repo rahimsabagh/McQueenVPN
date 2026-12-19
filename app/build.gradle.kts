@@ -59,14 +59,14 @@ android {
         val configuredVersionCode = (project.findProperty("mcqueenVersionCode") as? String)
             ?.trim()
             ?.toIntOrNull()
-            ?: 764
+            ?: 765
         val configuredVersionName = ((project.findProperty("mcqueenVersionName") as? String)
             ?: (project.findProperty("pattngVersion") as? String))
             ?.trim()
             ?.removePrefix("v")
             ?.removePrefix("V")
             ?.takeIf { it.isNotEmpty() && it.first().isDigit() }
-            ?: "1.0.0-beta.4"
+            ?: "1.0.0-beta.5"
         versionCode = configuredVersionCode
         versionName = configuredVersionName
         buildConfigField("String", "DISTRIBUTION", "\"Play Store\"")
