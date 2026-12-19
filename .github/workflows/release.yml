@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: "Release tag (e.g. v1.0.0-beta.4)"
+        description: "Release tag (e.g. v1.0.0-beta.5)"
         required: false
-        default: "v1.0.0-beta.4"
+        default: "v1.0.0-beta.5"
         type: string
       publish_release:
         description: "Publish/update GitHub Release with signed APK & AAB (requires explicit authorization)"
@@ -28,7 +28,7 @@ jobs:
     env:
       GO_VERSION: "1.26"
       NDK_VERSION: "27.2.12479018"
-      RELEASE_TAG: ${{ inputs.release_tag || 'v1.0.0-beta.4' }}
+      RELEASE_TAG: ${{ inputs.release_tag || 'v1.0.0-beta.5' }}
 
     steps:
       - name: Checkout repository and submodules
@@ -182,7 +182,7 @@ jobs:
           APKSIGNER="$ANDROID_HOME/build-tools/36.0.0/apksigner"
           AAPT2="$ANDROID_HOME/build-tools/36.0.0/aapt2"
           expected_pkg="com.aistudio.mcqueenvpn.rmqvpn"
-          expected_vcode="764"
+          expected_vcode="765"
           expected_vname="${RELEASE_TAG#v}"
           expected_vname="${expected_vname#V}"
 
