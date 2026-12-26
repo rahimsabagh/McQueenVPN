@@ -1,7 +1,7 @@
 
 {
-  "version": 2,
-  "updated_at": "2026-12-19",
+  "version": 1,
+  "updated_at": "2026-12-26",
   "servers": [
     {
       "id": "ir-wg",
@@ -28,7 +28,7 @@
       "id": "auto-wg",
       "country": ".Auto select",
       "country_code": "UN",
-      "config": "aether://?protocol=wg&scan=balanced&ip=v4&psiphon=chain&psiphon_mode=auto#UN1",
+      "config": "aether://188.114.97.199:5279?protocol=wg&scan=balanced&ip=v4&psiphon=chain&psiphon_mode=auto#aa#UN1",
       "enabled": true
     },
     {
