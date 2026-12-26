@@ -35,7 +35,7 @@
       "id": "auto-masque",
       "country": ".Auto select",
       "country_code": "UN",
-      "config": "aether://?protocol=masque&scan=balanced&ip=v4&transport=h2&sni=www.chess.com&fingerprint=firefox&psiphon=chain&psiphon_mode=auto#UN2",
+      "config": "aether://162.159.199.132:443?protocol=masque&scan=balanced&ip=both&transport=h2&sni=www.chess.com&fingerprint=firefox#UN2",
       "enabled": true
     },
     {
