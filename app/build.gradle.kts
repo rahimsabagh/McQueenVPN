@@ -1,3 +1,5 @@
+import java.net.HttpURLConnection
+import java.net.URL
 import java.util.zip.ZipFile
 
 plugins {
@@ -335,9 +337,9 @@ val ensureLibv2rayAar = tasks.register("ensureLibv2rayAar") {
             repeat(4) { attempt ->
                 val partialFile = File(destination.parentFile, "${destination.name}.download")
                 partialFile.delete()
-                var connection: java.net.HttpURLConnection? = null
+                var connection: HttpURLConnection? = null
                 try {
-                    connection = java.net.URL(url).openConnection() as java.net.HttpURLConnection
+                    connection = URL(url).openConnection() as HttpURLConnection
                     connection.instanceFollowRedirects = true
                     connection.connectTimeout = 30_000
                     connection.readTimeout = 120_000
