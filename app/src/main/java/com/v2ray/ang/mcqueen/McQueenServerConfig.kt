@@ -31,7 +31,7 @@ object McQueenServerConfig {
         "https://raw.githubusercontent.com/$DEFAULT_GITHUB_OWNER/$DEFAULT_GITHUB_REPO/main/$DEFAULT_SERVERS_JSON_PATH"
 
     const val REQUEST_TIMEOUT_SECONDS = 15L
-    const val PROBE_TIMEOUT_MS = 3500
+    const val PROBE_TIMEOUT_MS = 35000
     const val COUNTRY_PROBE_LIMIT = 4
     const val MAX_CONCURRENT_PROBES = 4
     const val CONNECT_ATTEMPT_TIMEOUT_MS = 20_000L

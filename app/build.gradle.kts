@@ -1,3 +1,5 @@
+import java.net.HttpURLConnection
+import java.net.URL
 import java.util.zip.ZipFile
 
 plugins {
@@ -59,14 +61,14 @@ android {
         val configuredVersionCode = (project.findProperty("mcqueenVersionCode") as? String)
             ?.trim()
             ?.toIntOrNull()
-            ?: 765
+            ?: 766
         val configuredVersionName = ((project.findProperty("mcqueenVersionName") as? String)
             ?: (project.findProperty("pattngVersion") as? String))
             ?.trim()
             ?.removePrefix("v")
             ?.removePrefix("V")
             ?.takeIf { it.isNotEmpty() && it.first().isDigit() }
-            ?: "1.0.0-beta.5"
+            ?: "1.0.0-beta.6"
         versionCode = configuredVersionCode
         versionName = configuredVersionName
         buildConfigField("String", "DISTRIBUTION", "\"Play Store\"")
@@ -330,17 +332,60 @@ val ensureLibv2rayAar = tasks.register("ensureLibv2rayAar") {
         libsDir.mkdirs()
         assetsDir.mkdirs()
 
+        fun downloadZipWithRetry(url: String, destination: File, description: String) {
+            var lastError: Exception? = null
+            repeat(4) { attempt ->
+                val partialFile = File(destination.parentFile, "${destination.name}.download")
+                partialFile.delete()
+                var connection: HttpURLConnection? = null
+                try {
+                    connection = URL(url).openConnection() as HttpURLConnection
+                    connection.instanceFollowRedirects = true
+                    connection.connectTimeout = 30_000
+                    connection.readTimeout = 120_000
+                    connection.setRequestProperty("User-Agent", "McQueenVPN-Gradle")
+                    val responseCode = connection.responseCode
+                    check(responseCode in 200..299) {
+                        "$description download returned HTTP $responseCode"
+                    }
+                    connection.inputStream.use { input ->
+                        partialFile.outputStream().use { output -> input.copyTo(output) }
+                    }
+                    check(partialFile.isFile && partialFile.length() > 0L) {
+                        "$description download was empty"
+                    }
+                    ZipFile(partialFile).use { archive ->
+                        check(archive.size() > 0) { "$description archive is empty" }
+                    }
+                    if (destination.exists()) destination.delete()
+                    check(partialFile.renameTo(destination)) {
+                        "Could not move downloaded $description into place"
+                    }
+                    return
+                } catch (error: Exception) {
+                    lastError = error
+                    partialFile.delete()
+                    if (attempt < 3) {
+                        logger.warn("$description download attempt ${attempt + 1}/4 failed: ${error.message}; retrying")
+                        Thread.sleep(2_000L * (attempt + 1))
+                    }
+                } finally {
+                    connection?.disconnect()
+                }
+            }
+            throw GradleException("Unable to download $description after 4 attempts", lastError)
+        }
+
         if ((!bundledServersJson.exists() || bundledServersJson.length() == 0L) && rootServersJson.isFile) {
             rootServersJson.copyTo(bundledServersJson, overwrite = true)
         }
 
         if (!aarFile.exists() || aarFile.length() == 0L) {
-            val releaseUrl = project.uri("https://github.com/patterniha/AndroidLibXrayLite/releases/download/v26.11.20/libv2ray.aar").toURL()
-            releaseUrl.openStream().use { input ->
-                aarFile.outputStream().use { output ->
-                    input.copyTo(output)
-                }
-            }
+            downloadZipWithRetry(
+                "https://github.com/patterniha/AndroidLibXrayLite/releases/download/v26.11.20/libv2ray.aar",
+                aarFile,
+                "libv2ray.aar"
+            )
         }
 
         val nativeMissing = requiredAbis.any { abi ->
@@ -355,12 +400,11 @@ val ensureLibv2rayAar = tasks.register("ensureLibv2rayAar") {
         }
         if (nativeMissing || geoMissing) {
             val tempApk = File(temporaryDir, "mcqueen-release.apk")
-            val apkUrl = project.uri("https://github.com/rahimsabagh/McQueenVPN/releases/download/V1.0.0-beta.1/app-release.apk").toURL()
-            apkUrl.openStream().use { input ->
-                tempApk.outputStream().use { output ->
-                    input.copyTo(output)
-                }
-            }
+            downloadZipWithRetry(
+                "https://github.com/rahimsabagh/McQueenVPN/releases/download/V1.0.0-beta.1/app-release.apk",
+                tempApk,
+                "McQueen fallback APK"
+            )
             ZipFile(tempApk).use { zip ->
                 val entries = zip.entries()
                 while (entries.hasMoreElements()) {
