@@ -37,7 +37,7 @@ class AppUpdateCheckerTest {
     }
 
     @Test
-    fun `official github latest release endpoint and current build version match v1_0_0_beta_4 release`() {
+    fun `official github latest release endpoint and current build version match v1_0_0_beta_6 release`() {
         assertEquals(
             "https://api.github.com/repos/rahimsabagh/McQueenVPN/releases/latest",
             AppConfig.APP_LATEST_RELEASE_API_URL,
