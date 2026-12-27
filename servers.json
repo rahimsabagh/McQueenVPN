@@ -595,14 +595,14 @@
       "id": "us-wg",
       "country": "United States",
       "country_code": "US",
-      "config": "aether://?protocol=wg&scan=balanced&ip=both&psiphon=chain&psiphon_mode=auto&region=US#US1",
+      "config": "aether://188.114.97.199:5279?protocol=wg&scan=balanced&ip=both&psiphon=chain&psiphon_mode=auto&region=US#US1",
       "enabled": true
     },
     {
       "id": "us-masque",
       "country": "United States",
       "country_code": "US",
-      "config": "aether://?protocol=masque&scan=balanced&ip=both&transport=h2&sni=chatgpt.com&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=US#US2",
+      "config": "aether://162.159.199.132:443?protocol=masque&scan=balanced&ip=both&transport=h2&sni=chatgpt.com&fingerprint=firefox&psiphon=chain&psiphon_mode=auto&region=US#US2",
       "enabled": true
     },
     {
